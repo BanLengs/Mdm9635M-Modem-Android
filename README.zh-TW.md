@@ -117,7 +117,7 @@ adb shell "ls /dev/block/platform/*/by-name | grep m9kefs"
 
 - 核心：使用 **garrett20090** 的 **CometKernel V1.3** 核心＋**BanLeng** 新增高通數據機支援的版本。
 - 核心名稱：**高通數據機通用核心**，手機上顯示 `3.10.108-CometKernel-V1.3-G9250-9x35`。
-- 作者公開的 V1.2：<https://github.com/garrett20090/Cometkernel-7420>。本專案用的 V1.3 完整原始碼：[v1.0 固定版本](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m)（對應 v1.0 刷機包）、[開發分支](https://github.com/BanLengs/Cometkernel-7420/tree/v1.3-mdm9635m)（之後會更新），經 garrett20090 同意發佈。
+- 作者公開的 V1.2：<https://github.com/garrett20090/Cometkernel-7420>。本專案用的 V1.3 完整原始碼（已包含高通數據機支援）：[開發分支](https://github.com/BanLengs/Cometkernel-7420/tree/v1.3-mdm9635m)（目前最新，以後的修改也會放這裡）、[v1.0 固定版本](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m)（對應 v1.0 刷機包，不會再變動），經 garrett20090 同意發佈。
 
 ## 授權
 
