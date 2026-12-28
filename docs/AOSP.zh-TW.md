@@ -22,7 +22,7 @@
 
 | 部分 | 檔案 | 在 AOSP 上 |
 |---|---|---|
-| 核心：數據機、MHI、PCIe、休眠 | 核心原始碼包、`kernel/uranus_mdm9635m.patch` | 可以參考，需要同一份 3.10 核心，系統也要能搭配這個舊核心 |
+| 核心：數據機、MHI、PCIe、休眠 | [核心原始碼](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m)、`kernel/uranus_mdm9635m.patch` | 可以參考，需要同一份 3.10 核心，系統也要能搭配這個舊核心 |
 | 數據機啟動、EFS 副本 | `src/pkg/zz_uranus_mdm.rc`、`uranus_modem.sh` | 要改服務設定和 SELinux 規則 |
 | QMI 通道 | `src/pkg/zz_uranus_qmux.rc`、`src/qmi/` | 可以先用查詢程式確認數據機有回應 |
 | 保護（不寫 EFS、不重設數據機） | `src/adapt/guard.inc` | **請保留** |

@@ -165,7 +165,7 @@ adb shell setprop debug.uranus.modem restart
    sh test.sh
    ```
 
-3. 編譯核心：解開 `CometKernel-V1.3-Source.tar.xz`（修改已經套用），安裝 clang 12、`aarch64-linux-gnu-` binutils、bc、flex、bison，執行 `./build_uranus.sh SM-G9250 4`。產生的檔案是 `arch/arm64/boot/Image`。設定檔裡不可有 `CONFIG_KSU=y`，腳本會檢查。
+3. 編譯核心：下載[核心原始碼](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m)（修改已經套用；可用 `git clone --depth 1 -b v1.0-mdm9635m https://github.com/BanLengs/Cometkernel-7420.git`），安裝 clang 12、`aarch64-linux-gnu-` binutils、bc、flex、bison，執行 `./build_uranus.sh SM-G9250 4`。產生的檔案是 `arch/arm64/boot/Image`。設定檔裡不可有 `CONFIG_KSU=y`，腳本會檢查。
 
 4. 取出 ROM 原本的檔案（從我們的 Patch 和 Revert 包）：
 

@@ -6,7 +6,7 @@ the replacement libril.so and libperipheral_client.so, and the start-up files. L
 Kernel (payload/boot.img): CometKernel V1.3 by garrett20090 + Qualcomm modem support added by BanLeng.
 Universal kernel for the Qualcomm modem, name: 3.10.108-CometKernel-V1.3-G9250-9x35
 The kernel is shared, the device tree in this boot image is only for SM-G9250.
-Linux 3.10.108, GPL-2.0. Complete source: CometKernel-V1.3-Source.tar.xz.
+Linux 3.10.108, GPL-2.0. Complete source: https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m
 The ramdisk and the device tree come from the UranusOS boot image.
 
 android.hardware.radio* libraries (6 files): built from the Android Open Source Project, Apache License 2.0

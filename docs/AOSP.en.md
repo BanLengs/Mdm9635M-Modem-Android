@@ -22,7 +22,7 @@ We repaired the part between these programs and the old Qualcomm modem. AOSP-bas
 
 | Part | Files | On AOSP |
 |---|---|---|
-| Kernel: modem, MHI, PCIe, suspend | kernel source package, `kernel/uranus_mdm9635m.patch` | useful with the same 3.10 kernel; the system has to run on this old kernel |
+| Kernel: modem, MHI, PCIe, suspend | [kernel source](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m), `kernel/uranus_mdm9635m.patch` | useful with the same 3.10 kernel; the system has to run on this old kernel |
 | Modem start, EFS copies | `src/pkg/zz_uranus_mdm.rc`, `uranus_modem.sh` | service files and SELinux rules must be adapted |
 | QMI channel | `src/pkg/zz_uranus_qmux.rc`, `src/qmi/` | use the query programs to see whether the modem answers |
 | Protection (no EFS writes, no modem reset) | `src/adapt/guard.inc` | **please keep it** |

@@ -165,7 +165,7 @@ Install `OneUI9.0_Mdm9635M_Patch_Revert.zip` in TWRP. It removes every added fil
    sh test.sh
    ```
 
-3. Build the kernel: unpack `CometKernel-V1.3-Source.tar.xz` (the changes are already applied), install clang 12, `aarch64-linux-gnu-` binutils, bc, flex and bison, and run `./build_uranus.sh SM-G9250 4`. The result is `arch/arm64/boot/Image`. The configuration must not contain `CONFIG_KSU=y`; the script checks this.
+3. Build the kernel: download the [kernel source](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m) (the changes are already applied; you can use `git clone --depth 1 -b v1.0-mdm9635m https://github.com/BanLengs/Cometkernel-7420.git`), install clang 12, `aarch64-linux-gnu-` binutils, bc, flex and bison, and run `./build_uranus.sh SM-G9250 4`. The result is `arch/arm64/boot/Image`. The configuration must not contain `CONFIG_KSU=y`; the script checks this.
 
 4. Get the original ROM files out of our Patch and Revert packages:
 
