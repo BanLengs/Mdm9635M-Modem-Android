@@ -1,0 +1,22 @@
+# UranusOS, SM-G9250 with the Qualcomm MDM9635M modem. No program here runs as root.
+# qmuxd lets several programs share the QMI channel of the modem. debug.uranus.qmi: 1 = start, 0 = stop.
+on property:debug.uranus.qmi=1
+    mkdir /dev/socket/qmux_radio 0770 radio radio
+    chmod 2770 /dev/socket/qmux_radio
+    mkdir /dev/socket/qmux_audio 0770 media audio
+    chmod 2770 /dev/socket/qmux_audio
+    mkdir /dev/socket/qmux_bluetooth 0770 bluetooth bluetooth
+    chmod 2770 /dev/socket/qmux_bluetooth
+    mkdir /dev/socket/qmux_gps 0770 gps gps
+    chmod 2770 /dev/socket/qmux_gps
+    start uranus_qmuxd
+
+on property:debug.uranus.qmi=0
+    stop uranus_qmuxd
+
+service uranus_qmuxd /system/bin/qmuxd
+    user radio
+    group radio audio bluetooth gps
+    seclabel u:r:radio:s0
+    disabled
+    oneshot

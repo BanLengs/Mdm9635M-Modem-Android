@@ -1,0 +1,33 @@
+--- a/mixer_paths_0.xml
++++ b/mixer_paths_0.xml
+@@ -642,2 +642,2 @@
+-		<ctl name="ISRC2DEC1 Input" value="EQ1" />
+-		<ctl name="ISRC2DEC2 Input" value="EQ2" />
++		<ctl name="ISRC2DEC1 Input" value="IN1L" />
++		<ctl name="ISRC2DEC2 Input" value="IN3L" />
+@@ -654,2 +654,2 @@
+-		<ctl name="ASRC1IN1L Input" value="DSP3.1" />
+-		<ctl name="ASRC1IN1R Input" value="DSP3.1" />
++		<ctl name="ASRC1IN1L Input" value="ISRC2DEC1" />
++		<ctl name="ASRC1IN1R Input" value="ISRC2DEC1" />
+@@ -676,2 +676,2 @@
+-		<ctl name="ISRC2DEC1 Input" value="EQ3" />
+-		<ctl name="ISRC2DEC2 Input" value="EQ4" />
++		<ctl name="ISRC2DEC1 Input" value="IN1L" />
++		<ctl name="ISRC2DEC2 Input" value="IN3L" />
+@@ -681 +681 @@
+-		<ctl name="DSP2 Aux 6" value="ISRC2DEC2" />
++		<ctl name="DSP2 Aux 6" value="ISRC2DEC1" />
+@@ -683,2 +683,2 @@
+-		<ctl name="DSP3L Input 1" value="ISRC2DEC2" />
+-		<ctl name="DSP3R Input 1" value="ISRC2DEC1" />
++		<ctl name="DSP3L Input 1" value="ISRC2DEC1" />
++		<ctl name="DSP3R Input 1" value="ISRC2DEC2" />
+@@ -903,2 +903,2 @@
+-		<ctl name="IN1L Digital Volume" value="118" />
+-		<ctl name="IN3L Digital Volume" value="118" />
++		<ctl name="IN1L Digital Volume" value="136" />
++		<ctl name="IN3L Digital Volume" value="136" />
+@@ -911 +911 @@
+-		<ctl name="IN1L Digital Volume" value="128" />
++		<ctl name="IN1L Digital Volume" value="140" />

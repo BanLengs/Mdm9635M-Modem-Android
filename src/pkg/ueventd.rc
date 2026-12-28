@@ -1,0 +1,6 @@
+# UranusOS modem (SM-G9250): device files used by the modem helper, no root needed
+/dev/esoc-*               0660   system     radio
+/dev/subsys_esoc*         0660   system     radio
+/dev/ks_hsic_bridge       0660   system     radio
+/dev/efs_hsic_bridge      0660   system     radio
+/dev/mhi_pipe_*           0660   radio      radio

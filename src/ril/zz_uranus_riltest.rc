@@ -1,0 +1,40 @@
+# UranusOS stock RIL load test for SM-G9250. RESEARCH ONLY, not for release. Not connected to Android telephony.
+# Nothing starts by itself: setprop debug.uranus.ril 1 = load only, 2 = start the library and ask it (modem and qmuxd must run), 0 = stop
+# 3 = also switch the radio on, wait for the network, switch it off again (this really transmits)
+on property:debug.uranus.ril=1
+    mkdir /data/vendor/uranus_ril 0770 radio radio
+    start uranus_ril_load
+
+on property:debug.uranus.ril=2
+    mkdir /data/vendor/uranus_ril 0770 radio radio
+    start uranus_ril_init
+
+on property:debug.uranus.ril=3
+    mkdir /data/vendor/uranus_ril 0770 radio radio
+    start uranus_ril_radio
+
+on property:debug.uranus.ril=0
+    stop uranus_ril_radio
+    stop uranus_ril_load
+    stop uranus_ril_init
+
+service uranus_ril_load /vendor/bin/uranus_ril_loadtest load
+    user radio
+    group radio log
+    seclabel u:r:radio:s0
+    disabled
+    oneshot
+
+service uranus_ril_init /vendor/bin/uranus_ril_loadtest init
+    user radio
+    group radio inet log
+    seclabel u:r:radio:s0
+    disabled
+    oneshot
+
+service uranus_ril_radio /vendor/bin/uranus_ril_loadtest radio
+    user radio
+    group radio inet log
+    seclabel u:r:radio:s0
+    disabled
+    oneshot

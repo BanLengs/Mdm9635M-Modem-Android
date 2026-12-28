@@ -1,0 +1,28 @@
+# UranusOS, SM-G9250 with the Qualcomm MDM9635M modem. No program here runs as root.
+# The RIL adapter runs as radio. NET_ADMIN is only for the modem's own rmnet_* network interfaces (mobile data).
+# It registers the radio service at boot and answers "not available" until the modem is online.
+# Calls through this modem always use 16 kHz stereo, so the sound service is told to use its wide band setup.
+on init
+    setprop ro.vendor.audio_hal.force_voice_config wide
+
+on post-fs-data
+    mkdir /data/vendor/uranus_ril 0770 radio radio
+
+service ril-daemon /vendor/bin/hw/uranus_rild
+    class main
+    user radio
+    group radio inet log readproc wakelock
+    capabilities BLOCK_SUSPEND NET_ADMIN
+
+# Tells the modem when a call starts and stops using the speaker and microphone. Runs only while the modem services run.
+service uranus_callsound /vendor/bin/uranus_callsound
+    user radio
+    group radio log
+    seclabel u:r:radio:s0
+    disabled
+
+on property:debug.uranus.qmi=1
+    start uranus_callsound
+
+on property:debug.uranus.qmi=0
+    stop uranus_callsound

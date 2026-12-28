@@ -1,0 +1,22 @@
+# UranusOS, SM-G9250 with the Qualcomm MDM9635M modem. No program here runs as root.
+# Starts the modem after boot. Group audio is only for loading the call sound firmware once before the modem starts.
+service uranus_modem /system/bin/sh /vendor/bin/uranus_modem.sh
+    user radio
+    group radio audio system log
+    seclabel u:r:radio:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start uranus_modem
+
+# Restarts only the modem while the phone keeps running:  setprop debug.uranus.modem restart
+service uranus_modem_re /system/bin/sh /vendor/bin/uranus_modem.sh restart
+    user radio
+    group radio system log
+    seclabel u:r:radio:s0
+    disabled
+    oneshot
+
+on property:debug.uranus.modem=restart
+    start uranus_modem_re

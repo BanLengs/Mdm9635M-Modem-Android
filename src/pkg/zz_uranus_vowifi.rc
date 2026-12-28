@@ -1,0 +1,4 @@
+# UranusOS, SM-G9250 with the Qualcomm MDM9635M modem. No program here runs as root.
+# Name of the mobile data interfaces, needed by Wi-Fi calling. The stock RIL sets this, but ours keeps its properties inside its own process.
+on boot
+    setprop ril.data.intfprefix rmnet_data

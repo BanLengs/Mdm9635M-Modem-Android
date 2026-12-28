@@ -1,0 +1,33 @@
+# UranusOS, SM-G9250 with the Qualcomm MDM9635M modem. No program here runs as root.
+# Starts the stock modem helpers as system. They only see copies of m9kefs1-3; the real partitions stay untouched.
+# uranus_modem.sh sets debug.uranus.mdm: 1 = start, 0 = stop.
+on property:debug.uranus.mdm=1
+    mount vfat /dev/block/platform/15570000.ufs/by-name/RADIO /firmware ro shortname=lower fmask=0133,dmask=0022
+    mount tmpfs tmpfs /cpdump size=150M,mode=0770,uid=1000,gid=1001
+    mkdir /data/misc/mdmhelperdata 0770 system radio
+    mkdir /dev/block/modem 0750 system radio
+    symlink /data/vendor/uranus_mdm/m9kefs1 /dev/block/modem/m9kefs1
+    symlink /data/vendor/uranus_mdm/m9kefs2 /dev/block/modem/m9kefs2
+    symlink /data/vendor/uranus_mdm/m9kefs3 /dev/block/modem/m9kefs3
+    chown system radio /sys/bus/platform/drivers/s5p-ehci/bind
+    chown system radio /sys/bus/platform/drivers/s5p-ehci/unbind
+    start uranus_mdm_helper
+    start uranus_mdm_proxy
+
+on property:debug.uranus.mdm=0
+    stop uranus_mdm_proxy
+    stop uranus_mdm_helper
+
+service uranus_mdm_helper /system/bin/mdm_helper
+    user system
+    group system radio
+    seclabel u:r:radio:s0
+    disabled
+    oneshot
+
+service uranus_mdm_proxy /system/bin/mdm_helper_proxy
+    user system
+    group system radio
+    seclabel u:r:radio:s0
+    disabled
+    oneshot
