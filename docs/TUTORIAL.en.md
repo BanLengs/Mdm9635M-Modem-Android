@@ -2,7 +2,7 @@
 
 [繁體中文](TUTORIAL.zh-TW.md)
 
-This tutorial was tested on the SM-G9250. Models with a Samsung Shannon modem (G920F, G925F, G928F, N920C, N9208 and others) have a different modem and are not supported; do not install it there. Other Qualcomm models (G9200, G9208, G9209, G9280, N9200 and others) were not ported or tested, so the installer refuses them too. The complete list is under [Models in the README](../README.md#models).
+This tutorial was tested on the SM-G9250. Models with a Samsung Shannon modem (G920F, G925F, G928F, N920C, N9208 and others) have a different modem and are not supported; do not install it there. Other Qualcomm models (G9200, G9208, G9209, G9280, N9200 and others) were not ported or tested, so the installer refuses them too. The complete list is under [Models in the README](../README.en.md#models).
 
 ## Why you have to take the files out yourself
 

@@ -326,7 +326,7 @@ That phone already had the separate test packages. Installing directly on the pu
 
 - Back up `m9kefs1` to `m9kefs3` and EFS first. They are different on every phone; never use those of another one.
 - Do not flash the stock `modem.bin`, CP or EFS, and never change the IMEI.
-- This project was tested on the SM-G9250. Models with a Samsung modem are not supported; the same pin has a different purpose there. See the model list in the [README](../README.md#models).
+- This project was tested on the SM-G9250. Models with a Samsung modem are not supported; the same pin has a different purpose there. See the model list in the [README](../README.en.md#models).
 
 ## 14. Sources
 
