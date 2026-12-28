@@ -6,7 +6,7 @@
 
 ## 用哪一份
 
-**沒有從原始碼的 `.dts` 重新編譯。**用的是 UranusOS 的 G9250 `boot.img` 裡已經編好的裝置樹（DTB），再由 [`tools/make_boot.py`](../tools/make_boot.py) 修改數據機的部分。
+**沒有從原始碼的 `.dts` 重新編譯**。用的是 UranusOS 的 G9250 `boot.img` 裡已經編好的裝置樹（DTB），再由 [`tools/make_boot.py`](../tools/make_boot.py) 修改數據機的部分。
 
 它的名稱是 `Samsung ZERO-F LTE USA rev06 board based on Exynos7420(EVT1), mPOP`（`hw_rev` 10–11）。名稱寫美版 S6，但 SM-G9250 實機就是用這一份開機和測試的。
 
@@ -53,7 +53,7 @@ pin gpv6-1 already requested by 14870000.pinctrl; cannot claim for 10ee0000.pcie
 
 | 檔案 | 說明 |
 |---|---|
-| `G92X_00P.dts` | **不要用在高通機型。**名稱和 `hw_rev` 跟上面那份相同，但它引用 `G92X_modem.dtsi`，裡面是三星 SS333 數據機，沒有 `qcom,mdm1` |
+| `G92X_00P.dts` | **不要用在高通機型**。名稱和 `hw_rev` 跟上面那份相同，但它引用 `G92X_modem.dtsi`，裡面是三星 SS333 數據機，沒有 `qcom,mdm1` |
 | `G92X_universal.dts` | 給三星 Shannon 數據機的機型 |
 | `exynos7420-zerolte_modem-mdm9x35.dtsi` | S6／S6 edge 高通數據機的節點，可以對照 |
 
