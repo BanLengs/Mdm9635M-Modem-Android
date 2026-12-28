@@ -19,7 +19,11 @@ Brings the Android 7 era Qualcomm modem back to life on newer Android versions, 
 | GSM / 3G, CDMA | 🧪 **Not guaranteed to work, needs testing.** We have no network to test on; if you need it, please test and research it yourself |
 | Emergency calls | 🧪 never tested, **do not rely on them** |
 
-Every result comes from one SM-G9250 with one carrier in Taiwan. Overnight standby has not been tested yet.
+Unless noted otherwise, every result comes from one SM-G9250 with one carrier in Taiwan. Overnight standby has not been tested yet.
+
+> **Please update v1.0 to v1.1.** v1.0 lacks a sound fix: during calls the earpiece, the loudspeaker and the microphone may all go silent. Install v1.1 directly over v1.0, there is no need to revert first.
+>
+> **Power off before you insert or remove the SIM card.** If you do it while the phone is on, the card is not read and airplane mode cannot be switched until you reboot.
 
 **VoLTE and Wi-Fi calling were repaired on top of One UI 9** and use Samsung's own IMS from that system. Custom systems based on AOSP do not have these programs, so it does not work there as it is. If you want to try, see [research directions for AOSP](docs/AOSP.en.md).
 
@@ -31,7 +35,7 @@ The package was tested on the SM-G9250. The other models have the same kind of m
 
 | Series | Model | Based on |
 |---|---|---|
-| Galaxy S6 | SM-G9208 | Qualcomm modem seen in the kernel log of a real phone |
+| Galaxy S6 | SM-G9208 | SIM card, 4G and VoLTE calls tested with an internal build, **no public flash package yet** |
 | Galaxy S6 | SM-G9209 | another developer's project on a real phone |
 | Galaxy S6 | SM-G9200, SM-G920V, SM-G920P, SM-G920R4 | kernel source |
 | Galaxy S6 (Japan) | SC-05G | kernel source |
@@ -102,7 +106,7 @@ adb shell "ls /dev/block/platform/*/by-name | grep m9kefs"
 Galaxy S6 and S6 edge models with the MDM9635M modem share one kernel source, configuration and code. The `Image` of each model differs only in the model name, but the name is written in at build time, so each model needs its own build.
 
 - Every model still needs **its own device tree**, which describes how the display, sensors and modem are connected. Never flash the `boot.img` of the G9250 on another model.
-- A power-saving kernel built from the same V1.3 source boots normally on SM-G9208. The version with the modem has **only been tested on SM-G9250**.
+- A power-saving kernel built from the same V1.3 source boots normally on SM-G9208. The public version with the modem has **only been tested on SM-G9250**; the SM-G9208 used an internal test build.
 - Note 5 and S6 edge+ need their own build with their own configuration. Models with the Samsung modem need the Shannon build.
 
 `build_uranus.sh` in the kernel source picks the configuration and the kernel name by model. The name holds the device model and the modem (`9x35` is the MDM9635M, `SS333` is the Samsung Shannon 333). For models with the same modem the code is the same, only the model in the name differs:
@@ -118,7 +122,7 @@ The Shannon build has **not been tested on a phone** and is not part of this fla
 
 - Kernel: **CometKernel V1.3** by **garrett20090** + Qualcomm modem support added by **BanLeng**.
 - Kernel name: **universal kernel for the Qualcomm modem**, shown on the phone as `3.10.108-CometKernel-V1.3-G9250-9x35`.
-- Public V1.2 by the author: <https://github.com/garrett20090/Cometkernel-7420>. Complete V1.3 source used here (Qualcomm modem support already included): [development branch](https://github.com/BanLengs/Cometkernel-7420/tree/v1.3-mdm9635m) (currently the latest, future changes will also go here) and [fixed version v1.0](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m) (matches flash package v1.0, will not change), published with permission of garrett20090.
+- Public V1.2 by the author: <https://github.com/garrett20090/Cometkernel-7420>. Complete V1.3 source used here (Qualcomm modem support already included): [development branch](https://github.com/BanLengs/Cometkernel-7420/tree/v1.3-mdm9635m) (currently the latest, future changes will also go here) and [fixed version v1.0](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m) (matches flash packages v1.0 and v1.1, both use the same kernel, will not change), published with permission of garrett20090.
 
 ## License
 
