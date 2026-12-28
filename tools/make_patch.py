@@ -38,6 +38,12 @@ dirs() {
 }
 # only removes them when empty
 nodirs() { rmdir $V/lib64/uranus_ril $V/lib/uranus_snd $S/firmware $S/cpdump 2>/dev/null; }
+# fixes 3 bytes in a copy of the phone's own libaudioroute.so; the result is checked before anything is written
+fix() {
+  cat $W/old/$1 > $W/payload/$1
+  printf '@BYTES@' | dd of=$W/payload/$1 bs=1 seek=@SEEK@ conv=notrunc 2>/dev/null
+  [ "$(md $W/payload/$1)" = $2 ]
+}
 # put SOURCE TARGET MD5 LIKE
 put() {
   if [ -e "$2" ]; then P=$(mode "$2"); cat "$1" > "$2"
@@ -70,7 +76,7 @@ unzip -o "$ZIP" payload/list -d $W >/dev/null 2>&1
 unzip -o "$ZIP" payload/boot.img -d $W >/dev/null 2>&1
 [ "$(md $W/payload/boot.img)" = $PAY ] || die "boot image damaged. Nothing changed"
 while read N D F A T L; do
-  case "$N $T" in s*|*" -") continue ;; esac
+  case "$N $T" in s*|p*|*" -") continue ;; esac
   unzip -o "$ZIP" payload/$N -d $W >/dev/null 2>&1
   [ "$(md $W/payload/$N)" = $T ] || die "payload $N damaged. Nothing changed"
 done < $W/payload/list
@@ -93,6 +99,7 @@ while read N D F A T L; do
     case "$N" in s*) MISS=1 ;; esac
   fi
   if [ "$C" != - ]; then cat $X > $W/old/$N; [ "$(md $W/old/$N)" = "$C" ] || die "backup failed. Nothing changed"; fi
+  case "$N" in p*) [ "$C" = $T ] || fix $N $T || die "$F could not be prepared. Nothing changed" ;; esac
 done < $W/payload/list
 @PRE@dd if=$B of=$W/old.img bs=4096 count=7168 2>/dev/null
 [ "$(md $W/old.img)" = "$CUR" ] || die "boot backup failed. Nothing changed"
@@ -161,6 +168,9 @@ OLD = [("S", "system/bin/uranus_qmuxd_query", "af26841b67a7abb33e8c0c2d541513c6"
 # versions of our own files installed by the test packages
 TEST = {"etc/ueventd.rc": "b553d969ead38d62da6637f36229684e", "etc/init/init.vendor.rilchip.rc": "82bb493bf45815f16624c85c635c6c5f", "etc/init/zz_uranus_modem.rc": ("e2546b8c59adf8d40dae59eba9dfbe8f", "4c01cb6f5d7a04d73083fe199ea8f893"),
         "etc/init/zz_uranus_vowifi.rc": "d176c914e0723199ef935d291905ec94", "bin/uranus_modem.sh": ("e9c0716e099688d512e081f21a8eca6e", "473139441b73c98f2402831ecebe15fd"), "bin/hw/uranus_rild": "60da14b960381d7ccf8ccbf36292ecd6"}
+# call sound fix: wrong register in audio_route_update_path crashes the audio service when a call changes or ends its sound path.
+# partition, file, md5 in the ROM, md5 fixed, label like, offset, bytes in the ROM, bytes fixed
+AUDIO = ("V", "lib/vndk/libaudioroute.so", "12d0239d7ab781407c03ff9df1b4ecde", "cdd03b4480a19e74337601aa66fba853", "lib/vndk/libtinyalsa.so", 0x262e, bytes.fromhex("c8ebc8"), bytes.fromhex("c1ebc1"))
 def test(d): v = TEST.get(d, ()); return [v] if isinstance(v, str) else list(v)
 def main(rom, boot, off, outdir):
     rom = rom.rstrip("/") + "/"; ro = lambda n: rd(rom + n); pk = lambda n: rd(R + "src/pkg/" + n); bi = lambda n: rd(R + "prebuilt/" + n)
@@ -193,25 +203,26 @@ def main(rom, boot, off, outdir):
             if rev: frm, to, dat = list(dict.fromkeys([h(n)] + test(d) + ["-"] * (n is None))), h(o), o
             else: frm, to, dat = old, h(n), n
             B.append(("f%02d" % i, p, d, "|".join(frm), to, l, dat))
+        p, d, o, n, l = AUDIO[:5]; B.append(("p00", p, d, n if rev else o, o if rev else n, l, None))
         C = [("x%02d" % i, p, d, m, "-", l, None) for i, (p, d, m, l) in enumerate(OLD)]
         return C + A + B if not rev else C + B[::-1] + A[::-1]
     def build(name, title, done, rev):
         rw = rows(rev); im = offi if rev else img; lst = ("\n".join(" ".join(r[:6]) for r in rw) + "\n").encode()
         s = SH
         for a, b in (("@PRE@", '[ $TODO = 0 ] && { nodirs; cleanup; ui_print "Already done, nothing changed."; exit 0; }\n' if rev else PRE), ("@BACKUP@", "" if rev else BACKUP), ("@POST@", "nodirs\n" if rev else ""),
-                     ("@TITLE@", title), ("@DONE@", "\n".join('ui_print "%s"' % x for x in done)), ("@LIST@", md(lst)), ("@PAY@", md(im)), ("@OK@", ok)): s = s.replace(a, b)
+                     ("@BYTES@", "".join("\\%03o" % x for x in AUDIO[6 if rev else 7])), ("@SEEK@", str(AUDIO[5])), ("@TITLE@", title), ("@DONE@", "\n".join('ui_print "%s"' % x for x in done)), ("@LIST@", md(lst)), ("@PAY@", md(im)), ("@OK@", ok)): s = s.replace(a, b)
         need("\r" not in s and not __import__("re").search(r"@[A-Z]+@", s), "template"); subprocess.run(["sh", "-n"], input=s.encode(), check=True)
         out = os.path.join(outdir, name)
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-            def add(n, b): i = zipfile.ZipInfo(n, (2026, 12, 28, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; z.writestr(i, b)
+            def add(n, b): i = zipfile.ZipInfo(n, (2026, 12, 29, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; z.writestr(i, b)
             add("META-INF/com/google/android/update-binary", s); add("META-INF/com/google/android/updater-script", "#dummy\n"); add("payload/list", lst); add("payload/boot.img", im)
             for r in rw:
                 if r[6] is not None: need(md(r[6]) == r[4], r[2]); add("payload/" + r[0], r[6])
             add("LICENSE", rd(R + "LICENSE"))
             add("NOTICE.txt", rd(R + "docs/NOTICE.txt"))
         need(zipfile.ZipFile(out).testzip() is None, "zip"); print(name, os.path.getsize(out), md(rd(out)))
-    build("OneUI9.0_Mdm9635M_Patch.zip", "UranusOS One UI 9: Qualcomm MDM9635M modem for SM-G9250", ["Done. Reboot, then turn airplane mode off.", "The first start of the modem takes about one minute."], False)
-    build("OneUI9.0_Mdm9635M_Patch_Revert.zip", "Remove the Qualcomm MDM9635M modem patch (SM-G9250)", ["Done. The modem is off again. Reboot."], True)
+    build("OneUI9.0_Mdm9635M_Patch.zip", "UranusOS One UI 9: Qualcomm MDM9635M modem for SM-G9250, v1.1", ["Done. Reboot, then turn airplane mode off.", "The first start of the modem takes about one minute.", "Always power off before you insert or remove the SIM card."], False)
+    build("OneUI9.0_Mdm9635M_Patch_Revert.zip", "Remove the Qualcomm MDM9635M modem patch (SM-G9250), v1.1", ["Done. The modem is off again. Reboot."], True)
 if __name__ == "__main__":
     if len(sys.argv) != 5: raise SystemExit(__doc__)
     main(*sys.argv[1:])
