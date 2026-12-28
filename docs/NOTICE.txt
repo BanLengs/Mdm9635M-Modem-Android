@@ -1,7 +1,7 @@
 UranusOS - Qualcomm MDM9635M modem on Samsung One UI 9 (SM-G9250)
 
 Written for this project: uranus_rild, uranus_callsound, uranus_audiowarm, uranus_voicedomain, uranus_modem.sh,
-the replacement libril.so and libperipheral_client.so, and the start-up files. License: GPL-2.0-only, full text in LICENSE. The source code is in Android17_Mdm9635M_CDMA_Source.zip.
+the replacement libril.so and libperipheral_client.so, and the start-up files. License: GPL-2.0-only, full text in LICENSE. The source code is in Android_Mdm9635M_CDMA_Source.zip.
 
 Kernel (payload/boot.img): CometKernel V1.3 by garrett20090 + Qualcomm modem support added by BanLeng.
 Universal kernel for the Qualcomm modem, name: 3.10.108-CometKernel-V1.3-G9250-9x35
