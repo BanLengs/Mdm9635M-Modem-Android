@@ -70,6 +70,7 @@ adb shell "ls /dev/block/platform/*/by-name | grep m9kefs"
 - [Tutorial: take out the stock files, install, go back, build from source](docs/TUTORIAL.en.md)
 - **For developers, start here**: [how it was developed](docs/DEVELOPMENT.en.md), including how the adapter was written (section 6.3)
 - [Detailed log in order of time](docs/DEVELOPMENT_LOG.en.md) with failed versions, wrong guesses and how each cause was found
+- [Device tree (DTS): which one we use and what we changed](docs/DEVICE_TREE.en.md)
 - [Trying this on AOSP-based systems](docs/AOSP.en.md)
 
 ## Folders

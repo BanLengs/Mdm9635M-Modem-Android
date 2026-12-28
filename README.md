@@ -70,6 +70,7 @@ adb shell "ls /dev/block/platform/*/by-name | grep m9kefs"
 - [教學：從原廠韌體取出檔案、安裝、還原、從原始碼製作](docs/TUTORIAL.zh-TW.md)
 - **開發者請先看**：[開發過程（整理版）](docs/DEVELOPMENT.zh-TW.md)，包含轉接程式的寫法（第 6.3 節）
 - [詳細開發紀錄（依時間）](docs/DEVELOPMENT_LOG.zh-TW.md)，包含失敗的版本、判斷錯誤和查原因的過程
+- [裝置樹（DTS）：用哪一份、改了什麼](docs/DEVICE_TREE.zh-TW.md)
 - [想在以 AOSP 為基礎的系統上嘗試](docs/AOSP.zh-TW.md)
 
 ## 資料夾
