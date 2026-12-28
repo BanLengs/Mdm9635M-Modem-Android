@@ -113,7 +113,7 @@ What the installer does:
 
 ## Step 4: after the reboot
 
-1. Insert the SIM card, start and unlock the phone, wait about one minute.
+1. Insert the SIM card **while the phone is off**, then start and unlock it and wait about one minute. Always power off before you insert or remove the SIM card later, too. If you do it while the phone is on, the card is not read until you reboot.
 2. **Turn airplane mode off.** Older UranusOS versions switch it on automatically. This package removes that, but does not switch it off for you.
 3. 4G should appear in the status bar, later the VoLTE icon if your carrier supports it.
 4. The phone app comes back; it may take a moment after unlocking.
@@ -146,6 +146,14 @@ To restart only the modem without rebooting the phone (signal is back after abou
 ```bash
 adb shell setprop debug.uranus.modem restart
 ```
+
+## Updating from v1.0 to v1.1
+
+v1.1 fixes calls where the earpiece, the loudspeaker and the microphone may all go silent. The kernel has not changed.
+
+1. Do not revert first. Install the v1.1 `OneUI9.0_Mdm9635M_Patch.zip` in TWRP.
+2. The Stock zip is not needed if all files of v1.0 are still in place.
+3. To go back later, use the v1.1 revert package.
 
 ## Going back
 

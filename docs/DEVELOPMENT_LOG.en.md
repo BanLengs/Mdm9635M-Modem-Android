@@ -4,7 +4,7 @@
 
 - Model: Galaxy S6 edge SM-G9250 (Exynos 7420 with an external Qualcomm MDM9635M / MDM9x35)
 - System: UranusOS 1.3 (One UI 9 / Android 17), CometKernel V1.3 (Linux 3.10.108)
-- Tested on one G9250 with one carrier in Taiwan only
+- Except for the last section about v1.1 (SM-G9208), tested on one G9250 with one carrier in Taiwan only
 
 These are the original notes from the time of development, including failed versions, wrong guesses and detours. **Every section describes the situation at that time.** Statements such as "not flashed yet", "not tested yet" or "cause unknown" may have been settled in a later section. For the final results, see the progress table below and the [edited version](DEVELOPMENT.en.md). The version numbers and test packages in the text are internal ones. They were not published; everything in them went into `OneUI9.0_Mdm9635M_Patch.zip`.
 
@@ -458,6 +458,17 @@ Only the modem is switched off and on again while the phone keeps running. The t
 - **Result: 3 out of 3 restarts within the same boot worked.** Each time, about 28 to 34 seconds after the command, the SIM card and 4G were back. VoLTE logged in again, the voice domain was 3, the sound service connected and the kernel showed no errors. The IMEI partitions were the same before and after flashing.
 - After the third restart, without rebooting the phone, a friend called: earpiece and loudspeaker were clear on both sides.
 - If the modem fails by itself, it is not restarted automatically yet. The command has to be given by hand.
+
+## v1.1: call sound could disappear (2026-12-29)
+
+After installing v1.0 on a clean UranusOS 1.3, the sound of calls is likely to disappear. We missed this.
+
+- **How it was found:** the same modem files were put into an internal test build for a second Qualcomm model, the SM-G9208. SIM card, 4G and VoLTE worked, but during calls the earpiece, the loudspeaker and the microphone all went silent together.
+- **Cause:** the log showed 7 crashes of the audio service, all in `audio_route_update_path` of the 32-bit `libaudioroute.so`. When a call changes or ends its sound path, the settings are restored in reverse order. The function used the wrong register to check the type of an entry, got an empty name and crashed. This is an error in the system itself, not in the modem.
+- **Why it was not seen on the G9250:** the G9250 used for development already had this fix, installed earlier for a different problem. It was not added to the list when the packages were merged.
+- **Fix:** 3 bytes starting at `0x262e`, `c8 eb c8` becomes `c1 eb c1`, as done in HalleyOS. The package does not contain the library. The installer changes the phone's own copy and compares checksums before and after; if they do not match, it stops and changes nothing.
+- **Result:** with this fix on the SM-G9208, 2 calls switched between earpiece and loudspeaker 4 times in total. The audio service did not crash again and voice data went both ways. The v1.1 package itself has only been simulated on a computer, it has not been flashed to a phone yet.
+- **SIM card:** if the SIM card is removed or changed while the phone is on, the modem does not read it again, the system shows the card as restricted and airplane mode cannot be switched. Power off before inserting the card and it works.
 
 ## For anyone who wants to continue
 

@@ -14,6 +14,9 @@ android.hardware.radio* libraries (6 files): built from the Android Open Source 
 
 mixer_paths_0.xml, ueventd.rc and init.vendor.rilchip.rc are files of the UranusOS ROM with small changes.
 
+Call sound fix: the installer changes 3 bytes in the phone's own lib/vndk/libaudioroute.so. The library itself is not included.
+The fix was taken from HalleyOS.
+
 Samsung and Qualcomm programs that belong to the modem are NOT included. Take them out of your own stock firmware
 with tools/make_stock_zip.py from the source package.
 

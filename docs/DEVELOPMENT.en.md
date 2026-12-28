@@ -5,8 +5,8 @@
 - Device: Galaxy S6 edge SM-G9250 (Exynos 7420 with an external Qualcomm MDM9635M / MDM9x35 modem)
 - System: UranusOS (One UI 9, Android 17)
 - Kernel: CometKernel V1.3 by garrett20090 + Qualcomm modem support added by BanLeng (Linux 3.10.108)
-- Period: 2026-11-17 to 2026-12-28
-- **Every result on real hardware comes from one single G9250 with one carrier in Taiwan.** Anything untested is marked.
+- Period: 2026-11-17 to 2026-12-29
+- **Except for the SM-G9208 in the v1.1 section, every result on real hardware comes from one single G9250 with one carrier in Taiwan.** Anything untested is marked.
 
 ## 1. Result
 
@@ -315,8 +315,13 @@ Every step was developed as its own test package; in the end they were merged in
 
 That phone already had the separate test packages. Installing directly on the public version 1.3, using stock files you extracted yourself, and the revert package have only been simulated on a computer.
 
+### v1.1 (2026-12-29)
+
+v1.0 lacked a sound fix: the system's `libaudioroute.so` crashes when a call changes or ends its sound path, and then the earpiece, the loudspeaker and the microphone all go silent. The G9250 used for development already had the fix from earlier work, so it was not noticed until an internal test build ran on an SM-G9208. The v1.1 installer changes 3 bytes in the phone's own copy of the file. With the same fix on the SM-G9208, 2 calls worked. The v1.1 package itself has only been simulated on a computer so far.
+
 ## 12. Open or untested
 
+- If the SIM card is inserted or removed while the phone is on, the modem does not read it again until a reboot. Power off first.
 - Overnight standby (battery use and stability), long calls, switching between Wi-Fi and 4G during a call.
 - Restarting the modem automatically when it fails by itself (for now the command has to be given by hand).
 - Bluetooth calls, call volume (the modem answers with error 46).

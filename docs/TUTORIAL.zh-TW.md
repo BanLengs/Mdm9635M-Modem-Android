@@ -113,7 +113,7 @@ Done. Reboot, then turn airplane mode off.
 
 ## 第 4 步：開機後
 
-1. 插入 SIM 卡，開機並解鎖，等約 1 分鐘。
+1. **關機時**插入 SIM 卡，再開機並解鎖，等約 1 分鐘。之後要插拔 SIM 卡，也請先關機；開著機插拔會讀不到卡，要重開機才會恢復。
 2. **關掉飛航模式**。舊版 UranusOS 會自動打開它，這個包會拿掉自動開啟，但不會替你關掉。
 3. 狀態列應該會出現 4G，之後出現 VoLTE 圖示（電信商要支援）。
 4. 電話 App 會回來，解鎖後可能要等一下。
@@ -146,6 +146,14 @@ adb shell setprop persist.vendor.uranus.modem 0
 ```bash
 adb shell setprop debug.uranus.modem restart
 ```
+
+## 從 v1.0 更新到 v1.1
+
+v1.1 修正通話時聽筒、擴音和麥克風可能一起沒聲音的問題，核心沒有改變。
+
+1. 不用先還原，直接在 TWRP 安裝 v1.1 的 `OneUI9.0_Mdm9635M_Patch.zip`。
+2. v1.0 的檔案都還在的話，不需要 Stock 檔。
+3. 之後要還原，請用 v1.1 的還原包。
 
 ## 還原
 
