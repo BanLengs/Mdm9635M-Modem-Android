@@ -117,7 +117,7 @@ The Shannon build has **not been tested on a phone** and is not part of this fla
 
 - Kernel: **CometKernel V1.3** by **garrett20090** + Qualcomm modem support added by **BanLeng**.
 - Kernel name: **universal kernel for the Qualcomm modem**, shown on the phone as `3.10.108-CometKernel-V1.3-G9250-9x35`.
-- Public V1.2 by the author: <https://github.com/garrett20090/Cometkernel-7420>. The complete V1.3 source used here is in `CometKernel-V1.3-Source.tar.xz`, published with permission of garrett20090.
+- Public V1.2 by the author: <https://github.com/garrett20090/Cometkernel-7420>. Complete V1.3 source used here: [fixed version v1.0](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m) (matches flash package v1.0) and [development branch](https://github.com/BanLengs/Cometkernel-7420/tree/v1.3-mdm9635m) (will change), published with permission of garrett20090.
 
 ## License
 
