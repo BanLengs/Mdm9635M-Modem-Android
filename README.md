@@ -1,127 +1,127 @@
-# Qualcomm MDM9635M modem repair (tested on One UI 9; other Android versions and AOSP for developers to test)
+# 高通 MDM9635M 數據機修復（One UI 9 已實測，其他 Android 版本和 AOSP 開發測試）
 
-[繁體中文](README.zh-TW.md)
+**繁體中文** | [English](README.en.md)
 
-Brings the Android 7 era Qualcomm modem back to life on newer Android versions, **without root**.
+讓 Android 7 時代的高通數據機在新版 Android 上重新運作，**不用 root**。
 
-| System | Status |
+| 系統 | 狀態 |
 |---|---|
-| One UI 9 (UranusOS, Android 17) | ✅ tested on SM-G9250, flash package available |
-| Other Android versions, other One UI versions, AOSP-based systems | 🧪 we would like to support them, but they are **not tested and there is no flash package**; developers are welcome to port and test with this source code, see the [porting page](docs/AOSP.en.md) |
+| One UI 9（UranusOS、Android 17） | ✅ 在 SM-G9250 實測，有刷機包 |
+| 其他 Android 版本、其他 One UI 版本、以 AOSP 為基礎的系統 | 🧪 希望支援，**還沒有測過，也沒有刷機包**；歡迎開發者用這裡的原始碼移植和測試，請看[移植說明](docs/AOSP.zh-TW.md) |
 
-| Feature | Status |
+| 功能 | 狀態 |
 |---|---|
-| 4G, signal bars, mobile data (IPv4 + IPv6) | ✅ |
-| Receiving SMS | ✅ |
-| Sending SMS | ✅ |
-| VoLTE calls in and out, with sound | ✅ |
-| Wi-Fi calling | ✅ |
-| GSM / 3G, CDMA | 🧪 **Not guaranteed to work, needs testing.** We have no network to test on; if you need it, please test and research it yourself |
-| Emergency calls | 🧪 never tested, **do not rely on them** |
+| 4G、訊號格、行動上網（IPv4＋IPv6） | ✅ |
+| 收簡訊 | ✅ |
+| 傳簡訊 | ✅ |
+| VoLTE 接聽、撥出、聲音 | ✅ |
+| Wi-Fi 通話 | ✅ |
+| GSM／3G、CDMA | 🧪 **不保證能用，待測試。**我們沒有網路可以測，有需要請自行測試、研究 |
+| 緊急電話 | 🧪 從來沒有測過，**不可依賴** |
 
-Every result comes from one SM-G9250 with one carrier in Taiwan. Overnight standby has not been tested yet.
+所有結果都來自一台 SM-G9250 和一家台灣電信商。整晚待機還沒測過。
 
-**VoLTE and Wi-Fi calling were repaired on top of One UI 9** and use Samsung's own IMS from that system. Custom systems based on AOSP do not have these programs, so it does not work there as it is. If you want to try, see [research directions for AOSP](docs/AOSP.en.md).
+**VoLTE 和 Wi-Fi 通話是基於 One UI 9 修復的**，使用系統裡三星自己的 IMS。以 AOSP 為基礎的第三方系統沒有這些程式，不能直接使用；想嘗試的人請看 [AOSP 研究方向](docs/AOSP.zh-TW.md)。
 
-## Models
+## 機型
 
-### Models with the Qualcomm MDM9635M modem
+### 使用高通 MDM9635M 數據機的機型
 
-The package was tested on the SM-G9250. The other models have the same kind of modem, but a different kernel device tree, firmware and audio setup. They still have to be ported and tested, so for now the installer stops there without changing the phone.
+刷機包在 SM-G9250 上實測。其他機型是同一種數據機，但核心裝置樹、韌體和音效設定不同，還要另外移植和測試，目前安裝程式會先停止，不會改動手機。
 
-| Series | Model | Based on |
+| 系列 | 型號 | 依據 |
 |---|---|---|
-| Galaxy S6 | SM-G9208 | Qualcomm modem seen in the kernel log of a real phone |
-| Galaxy S6 | SM-G9209 | another developer's project on a real phone |
-| Galaxy S6 | SM-G9200, SM-G920V, SM-G920P, SM-G920R4 | kernel source |
-| Galaxy S6 (Japan) | SC-05G | kernel source |
-| Galaxy S6 edge | **SM-G9250** | **✅ tested by this project** |
-| Galaxy S6 edge | SM-G925V, SM-G925P, SM-G925R4 | kernel source |
-| Galaxy S6 edge (Japan) | SC-04G, SCV31, 404SC | kernel source |
-| Galaxy S6 edge+ | SM-G9280, SM-G928V, SM-G928P, SM-G928R4 | kernel source |
-| Galaxy Note 5 | SM-N9200 | kernel source and forum users |
-| Galaxy Note 5 | SM-N920V, SM-N920P, SM-N920R4 | kernel source |
+| Galaxy S6 | SM-G9208 | 實機看過高通數據機的核心紀錄 |
+| Galaxy S6 | SM-G9209 | 其他開發者的實機專案 |
+| Galaxy S6 | SM-G9200、SM-G920V、SM-G920P、SM-G920R4 | 核心原始碼 |
+| Galaxy S6（日本） | SC-05G | 核心原始碼 |
+| Galaxy S6 edge | **SM-G9250** | **✅ 本專案實測** |
+| Galaxy S6 edge | SM-G925V、SM-G925P、SM-G925R4 | 核心原始碼 |
+| Galaxy S6 edge（日本） | SC-04G、SCV31、404SC | 核心原始碼 |
+| Galaxy S6 edge+ | SM-G9280、SM-G928V、SM-G928P、SM-G928R4 | 核心原始碼 |
+| Galaxy Note 5 | SM-N9200 | 核心原始碼、論壇使用者說法 |
+| Galaxy Note 5 | SM-N920V、SM-N920P、SM-N920R4 | 核心原始碼 |
 
-"Kernel source" means that the device tree for that region in Samsung's kernel uses `modem-mdm9x35`. The source names regions, not model numbers. **We matched the models by region and carrier and did not check each one on a real phone.** The earliest Japanese board (rev00) used a Samsung modem, all later ones Qualcomm. If your model is not listed, check it yourself first.
+「核心原始碼」表示三星核心裡，該地區版本的裝置樹使用 `modem-mdm9x35`。原始碼只寫地區，沒有寫型號，**型號是我們依地區和電信商對應的，沒有逐一用實機確認**。日本版最早期的開發板（rev00）用三星數據機，之後的版本都是高通。沒列出的型號請先自己確認。
 
-### ❌ Not supported: models with a Samsung Shannon modem
+### ❌ 不支援：三星 Shannon 數據機的機型
 
-These models have Samsung's own Shannon modem instead of a Qualcomm one. Firmware, drivers and RIL are all different. **Do not install this package on them.** The same control pin has a different purpose there.
+這些機型的數據機是三星自己的 Shannon，不是高通，韌體、驅動和 RIL 都不同，**不可安裝**。同一支控制腳位在這些機型上是別的用途。
 
-| Series | Model |
+| 系列 | 型號 |
 |---|---|
-| Galaxy S6 | SM-G920F, G920FD, G920I, G920S, G920K, G920L, G920T, G920A, G920W8 |
-| Galaxy S6 edge | SM-G925F, G925I, G925S, G925K, G925L, G925T, G925A, G925W8 |
-| Galaxy S6 edge+ | SM-G928F, G928C, G928G, G928I, G928S, G928K, G928L, G928T, G928A, G928W8, G9287, G9287C |
-| Galaxy Note 5 | SM-N920C, N920CD, N920G, N920I, N920S, N920K, N920L, N920T, N920A, N920W8, **N9208** |
+| Galaxy S6 | SM-G920F、G920FD、G920I、G920S、G920K、G920L、G920T、G920A、G920W8 |
+| Galaxy S6 edge | SM-G925F、G925I、G925S、G925K、G925L、G925T、G925A、G925W8 |
+| Galaxy S6 edge+ | SM-G928F、G928C、G928G、G928I、G928S、G928K、G928L、G928T、G928A、G928W8、G9287、G9287C |
+| Galaxy Note 5 | SM-N920C、N920CD、N920G、N920I、N920S、N920K、N920L、N920T、N920A、N920W8、**N9208** |
 
-The names look alike, so be careful: on the Note 5 the **N9200 is Qualcomm and the N9208 is Samsung**; on the S6 both G9200 and G9208 are Qualcomm.
+型號很像，不要看錯：Note 5 的 **N9200 是高通，N9208 是三星**；S6 的 G9200 和 G9208 都是高通。
 
-If you are not sure, run this in TWRP:
+不確定時，在 TWRP 執行：
 
 ```bash
 adb shell "ls /dev/block/platform/*/by-name | grep m9kefs"
 ```
 
-`m9kefs1`, `m9kefs2` and `m9kefs3` mean a Qualcomm modem. No output should mean a Samsung modem. This only tells the kind of modem, not that the package can be installed.
+看到 `m9kefs1`、`m9kefs2`、`m9kefs3` 就是高通數據機；沒有任何輸出，應該是三星數據機。這只能分辨數據機種類，不代表可以安裝。
 
-## Documents
+## 文件
 
-- [Tutorial: take out the stock files, install, go back, build from source](docs/TUTORIAL.en.md)
-- **For developers, start here**: [how it was developed](docs/DEVELOPMENT.en.md), including how the adapter was written (section 6.3)
-- [Detailed log in order of time](docs/DEVELOPMENT_LOG.en.md) with failed versions, wrong guesses and how each cause was found
-- [Trying this on AOSP-based systems](docs/AOSP.en.md)
+- [教學：從原廠韌體取出檔案、安裝、還原、從原始碼製作](docs/TUTORIAL.zh-TW.md)
+- **開發者請先看**：[開發過程（整理版）](docs/DEVELOPMENT.zh-TW.md)，包含轉接程式的寫法（第 6.3 節）
+- [詳細開發紀錄（依時間）](docs/DEVELOPMENT_LOG.zh-TW.md)，包含失敗的版本、判斷錯誤和查原因的過程
+- [想在以 AOSP 為基礎的系統上嘗試](docs/AOSP.zh-TW.md)
 
-## Folders
+## 資料夾
 
-| Path | Content |
+| 位置 | 內容 |
 |---|---|
-| `src/adapt/` | RIL adapter, call sound helper, voice setting, and tests |
-| `src/ril/` | two replacement libraries, load test for the stock RIL |
-| `src/qmi/` | read-only QMI query programs |
-| `src/pkg/` | start-up files and small changes |
-| `kernel/` | kernel changes, based on CometKernel V1.3 by garrett20090 |
-| `tools/` | take out stock files, build the boot image, create the packages |
-| `prebuilt/` | compiled programs with `SHA256SUMS` |
+| `src/adapt/` | RIL 轉接程式、通話聲音助手、語音設定和測試 |
+| `src/ril/` | 兩個替代程式庫、原廠 RIL 載入測試 |
+| `src/qmi/` | 唯讀的 QMI 查詢程式 |
+| `src/pkg/` | 啟動設定和小修改 |
+| `kernel/` | 核心修改（基於 garrett20090 的 CometKernel V1.3） |
+| `tools/` | 取出原廠檔案、組合核心映像、產生刷機包 |
+| `prebuilt/` | 編好的程式，附 `SHA256SUMS` |
 
-## Not included
+## 這裡沒有附的東西
 
-- Stock programs and libraries by Samsung and Qualcomm. Take them out of your own firmware with `tools/make_stock_zip.py`.
-- Any IMEI, EFS data or signing keys.
+- 三星和高通的原廠程式與程式庫。請用 `tools/make_stock_zip.py` 從自己的韌體取出。
+- 任何 IMEI、EFS 資料或簽名金鑰。
 
-## Please note
+## 注意
 
-- Never use it on models with a Samsung modem, see [Models](#models).
-- Back up `m9kefs1` to `m9kefs3` and EFS first.
-- This archive is source code and **cannot be flashed in TWRP**; the package to flash is `OneUI9.0_Mdm9635M_Patch.zip`.
-- At your own risk.
+- 不可用在三星數據機機型，見[機型](#機型)。
+- 先備份 `m9kefs1`–`m9kefs3` 和 EFS。
+- 這個壓縮檔是原始碼，**不能直接在 TWRP 刷**；要刷的是 `OneUI9.0_Mdm9635M_Patch.zip`。
+- 自行承擔風險。
 
-## Universal kernel for the Qualcomm modem
+## 高通數據機通用核心
 
-Galaxy S6 and S6 edge models with the MDM9635M modem share one kernel source, configuration and code. The `Image` of each model differs only in the model name, but the name is written in at build time, so each model needs its own build.
+有 MDM9635M 數據機的 S6 和 S6 edge 共用同一份核心原始碼、設定和程式碼；每個機型編出的 `Image` 只差名稱裡的型號，但名稱是編譯時寫進去的，所以每個機型要各編一次。
 
-- Every model still needs **its own device tree**, which describes how the display, sensors and modem are connected. Never flash the `boot.img` of the G9250 on another model.
-- A power-saving kernel built from the same V1.3 source boots normally on SM-G9208. The version with the modem has **only been tested on SM-G9250**.
-- Note 5 and S6 edge+ need their own build with their own configuration. Models with the Samsung modem need the Shannon build.
+- 每個機型仍然要用**自己的裝置樹**，裡面記錄螢幕、感測器和數據機接在哪裡。不可把 G9250 的 `boot.img` 刷到其他機型。
+- 同一份 V1.3 原始碼編出的省電版核心在 SM-G9208 上能正常開機；含數據機的版本**只在 SM-G9250 實測過**。
+- Note 5 和 S6 edge+ 要用各自的設定另外編譯，三星數據機機型要用三星版。
 
-`build_uranus.sh` in the kernel source picks the configuration and the kernel name by model. The name holds the device model and the modem (`9x35` is the MDM9635M, `SS333` is the Samsung Shannon 333). For models with the same modem the code is the same, only the model in the name differs:
+核心原始碼裡的 `build_uranus.sh` 會依機型自動選擇設定和核心名稱。名稱裡有裝置型號和數據機型號（`9x35` 就是 MDM9635M，`SS333` 是三星 Shannon 333）。同一種數據機的機型，程式碼相同，只有名稱裡的型號不同：
 
-| Command | Modem | Kernel name |
+| 指令 | 數據機 | 核心名稱 |
 |---|---|---|
-| `./build_uranus.sh SM-G9250 4` | Qualcomm | `3.10.108-CometKernel-V1.3-G9250-9x35` |
-| `./build_uranus.sh SM-G920F 4` | Samsung | `3.10.108-CometKernel-V1.3-G920F-SS333` |
+| `./build_uranus.sh SM-G9250 4` | 高通 | `3.10.108-CometKernel-V1.3-G9250-9x35` |
+| `./build_uranus.sh SM-G920F 4` | 三星 | `3.10.108-CometKernel-V1.3-G920F-SS333` |
 
-The Shannon build has **not been tested on a phone** and is not part of this flash package.
+三星版**還沒有實機測過**，這裡的刷機包也不包含它。
 
-## Credits
+## 感謝
 
-- Kernel: **CometKernel V1.3** by **garrett20090** + Qualcomm modem support added by **BanLeng**.
-- Kernel name: **universal kernel for the Qualcomm modem**, shown on the phone as `3.10.108-CometKernel-V1.3-G9250-9x35`.
-- Public V1.2 by the author: <https://github.com/garrett20090/Cometkernel-7420>. Complete V1.3 source used here (Qualcomm modem support already included): [development branch](https://github.com/BanLengs/Cometkernel-7420/tree/v1.3-mdm9635m) (currently the latest, future changes will also go here) and [fixed version v1.0](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m) (matches flash package v1.0, will not change), published with permission of garrett20090.
+- 核心：使用 **garrett20090** 的 **CometKernel V1.3** 核心＋**BanLeng** 新增高通數據機支援的版本。
+- 核心名稱：**高通數據機通用核心**，手機上顯示 `3.10.108-CometKernel-V1.3-G9250-9x35`。
+- 作者公開的 V1.2：<https://github.com/garrett20090/Cometkernel-7420>。本專案用的 V1.3 完整原始碼（已包含高通數據機支援）：[開發分支](https://github.com/BanLengs/Cometkernel-7420/tree/v1.3-mdm9635m)（目前最新，以後的修改也會放這裡）、[v1.0 固定版本](https://github.com/BanLengs/Cometkernel-7420/tree/v1.0-mdm9635m)（對應 v1.0 刷機包，不會再變動），經 garrett20090 同意發佈。
 
-## License
+## 授權
 
-- Our own programs, tools, settings and kernel changes: **GPL-2.0** (GPL-2.0-only), full text in [LICENSE](LICENSE). You may use, change and share them; when you share them, keep the same license and provide the source code.
-- The `android.hardware.radio*` libraries (in the flash package) come from AOSP, Apache 2.0.
-- Stock files by Samsung and Qualcomm are not covered by this license and not included.
-- Sources are listed in [NOTICE.txt](docs/NOTICE.txt).
+- 我們自己寫的程式、工具、設定和核心修改：**GPL-2.0**（GPL-2.0-only），全文見 [LICENSE](LICENSE)。可以使用、修改和散布，但散布時要用同樣的授權，並提供原始碼。
+- `android.hardware.radio*` 程式庫（在刷機包裡）：來自 AOSP，Apache 2.0。
+- 三星和高通的原廠檔案不在授權範圍內，也沒有附上。
+- 來源說明見 [NOTICE.txt](docs/NOTICE.txt)。
